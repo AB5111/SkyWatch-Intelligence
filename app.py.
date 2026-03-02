@@ -1,0 +1,16 @@
+import streamlit as st
+# إعداد واجهة الرادار (Military Dark Mode)
+st.set_page_config(page_title="SkyWatch Intelligence", layout="wide")
+st.title("🛰️ SkyWatch Airspace Monitor")
+st.sidebar.title("Radar Controls")
+# تقسيم الشاشة
+col_radar, col_telemetry = st.columns([3, 1])
+with col_radar:
+    st.subheader("Live Radar View")
+    st.info("System Initializing: Scanning for Drone signals...")
+    st.progress(65)
+with col_telemetry:
+    st.subheader("Target Info")
+    st.metric(label="Active Objects", value="0", delta="Normal")
+    st.error("No Signals Detected")
+st.sidebar.success("✅ System Online")
